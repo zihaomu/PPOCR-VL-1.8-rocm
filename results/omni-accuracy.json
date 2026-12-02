@@ -1,0 +1,112 @@
+{
+  "notebook_metric_summary": {
+    "source": "tools/generate_result_tables.ipynb#cell-2",
+    "metrics": {
+      "text_block_Edit_dist": {
+        "raw": 0.03490366340149673,
+        "page_denominator": 1557,
+        "notebook_value": 0.03490366340149673
+      },
+      "display_formula_CDM": {
+        "raw": 0.9793587961600836,
+        "page_denominator": 313,
+        "notebook_value": 97.93587961600836
+      },
+      "table_TEDS": {
+        "raw": 0.9657846391893017,
+        "page_denominator": 458,
+        "notebook_value": 96.57846391893017
+      },
+      "table_TEDS_structure_only": {
+        "raw": 0.982803808607128,
+        "page_denominator": 458,
+        "notebook_value": 98.2803808607128
+      },
+      "reading_order_Edit_dist": {
+        "raw": 0.11690968034506284,
+        "page_denominator": 1638,
+        "notebook_value": 0.11690968034506284
+      }
+    },
+    "overall_notebook": 97.00799239826294
+  },
+  "page_denominators": {
+    "text_block": {
+      "Edit_dist": {
+        "ALL": 1557
+      }
+    },
+    "display_formula": {
+      "Edit_dist": {
+        "ALL": 313
+      },
+      "CDM": {
+        "ALL": 313
+      }
+    },
+    "table": {
+      "TEDS": {
+        "ALL": 458
+      },
+      "Edit_dist": {
+        "ALL": 458
+      },
+      "TEDS_structure_only": {
+        "ALL": 458
+      }
+    },
+    "reading_order": {
+      "Edit_dist": {
+        "ALL": 1638
+      }
+    }
+  },
+  "stage_execution": {
+    "page_match": {
+      "workers": 13,
+      "page_count": 1651,
+      "quick_match_truncated_timeout_sec": 300,
+      "match_timeout_sec": 420,
+      "fallbacks": {
+        "quick_match_timeout": {
+          "count": 1,
+          "cases": [
+            "newspaper_0b1bb8d03b4287eb95f67b68c2cf9f92_1.jpg"
+          ]
+        },
+        "page_timeout": {
+          "count": 0,
+          "cases": []
+        }
+      }
+    },
+    "metrics": {
+      "display_formula": {
+        "CDM": {
+          "workers": 13,
+          "timeout_sec": null,
+          "sample_count": 2352,
+          "timeout_case_count": 0,
+          "timeout_cases": [],
+          "error_case_count": 0,
+          "error_cases": [],
+          "exception_case_count": 0,
+          "exception_cases": []
+        }
+      },
+      "table": {
+        "TEDS": {
+          "workers": 13,
+          "timeout_sec": 120.0,
+          "sample_count": 665,
+          "timeout_case_count": 0,
+          "timeout_cases": [],
+          "error_case_count": 0,
+          "error_cases": [],
+          "exception_case_count": 0,
+          "exception_cases": []
+        }
+      }
+    }
+  }
+}

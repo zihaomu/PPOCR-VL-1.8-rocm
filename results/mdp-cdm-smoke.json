@@ -1,0 +1,22 @@
+{
+  "formula_entries": 35,
+  "positive_cdm": 33,
+  "gt": {
+    "render_files": 35,
+    "bbox_files": 35,
+    "verified_png": "artifacts/mdp/smoke/result/markdown_result/CDM/gt/vis/id_exampaper_27_8_base.png",
+    "png_dimensions": [
+      253,
+      52
+    ]
+  },
+  "pred": {
+    "render_files": 35,
+    "bbox_files": 35,
+    "verified_png": "artifacts/mdp/smoke/result/markdown_result/CDM/pred/vis/id_exampaper_27_8_base.png",
+    "png_dimensions": [
+      242,
+      52
+    ]
+  }
+}

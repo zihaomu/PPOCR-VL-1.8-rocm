@@ -1,0 +1,14 @@
+/artifacts/
+/cache/
+/datasets/
+/logs/
+/models/
+/src/
+/tmp/
+/env/pipeline/
+/manifests/*-full.json
+/manifests/*-smoke-gt.json
+__pycache__/
+*.pyc
+
+/manifests/warmup.png

@@ -1,0 +1,22 @@
+{
+  "formula_entries": 142,
+  "positive_cdm": 142,
+  "gt": {
+    "render_files": 142,
+    "bbox_files": 142,
+    "verified_png": "artifacts/omni/smoke/result/markdown_quick_match_display_formula/CDM/gt/vis/36_base.png",
+    "png_dimensions": [
+      313,
+      84
+    ]
+  },
+  "pred": {
+    "render_files": 142,
+    "bbox_files": 142,
+    "verified_png": "artifacts/omni/smoke/result/markdown_quick_match_display_formula/CDM/pred/vis/36_base.png",
+    "png_dimensions": [
+      313,
+      84
+    ]
+  }
+}

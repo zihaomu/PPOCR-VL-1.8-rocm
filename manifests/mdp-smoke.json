@@ -1,0 +1,160 @@
+[
+  {
+    "page": "ar_academicpaper_29.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_29.jpg",
+    "markdown": "ar_academicpaper_29.md",
+    "width": 1654,
+    "height": 2339,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "selection": "simple_text"
+  },
+  {
+    "page": "en_newspaper_49.png",
+    "image": "datasets/mdp/MDPBench_img_public/en_newspaper_49.png",
+    "markdown": "en_newspaper_49.md",
+    "width": 2200,
+    "height": 4550,
+    "counts": {
+      "figure_caption": 6,
+      "figure": 13,
+      "title": 11,
+      "table_caption": 17,
+      "table": 13,
+      "table_footnote": 4,
+      "text_block": 36,
+      "page_number": 1,
+      "text_mask": 1,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "newspaper",
+      "language": "english",
+      "layout": "other_layout",
+      "special_issue": [
+        "table_fewer_line",
+        "table_horizontal",
+        "table_span"
+      ]
+    },
+    "selection": "complex_table"
+  },
+  {
+    "page": "id_exampaper_27.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/id_exampaper_27.jpg",
+    "markdown": "id_exampaper_27.md",
+    "width": 1655,
+    "height": 2339,
+    "counts": {
+      "text_block": 14,
+      "equation_isolated": 19
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "selection": "formula"
+  },
+  {
+    "page": "id_newspaper_48.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/id_newspaper_48.jpg",
+    "markdown": "id_newspaper_48.md",
+    "width": 6945,
+    "height": 12320,
+    "counts": {
+      "header": 4,
+      "figure": 3,
+      "title": 9,
+      "text_block": 58,
+      "figure_caption": 2
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "selection": "high_resolution"
+  },
+  {
+    "page": "ar_academicpaper_29_indoor_light_shadow_top_crease_bend-in.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_29_indoor_light_shadow_top_crease_bend-in.JPEG",
+    "markdown": "ar_academicpaper_29_indoor_light_shadow_top_crease_bend-in.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "selection": "simple_text"
+  },
+  {
+    "page": "en_newspaper_49_indoor_light_top_blur.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/en_newspaper_49_indoor_light_top_blur.JPEG",
+    "markdown": "en_newspaper_49_indoor_light_top_blur.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "figure_caption": 6,
+      "figure": 13,
+      "title": 11,
+      "table_caption": 17,
+      "table": 13,
+      "table_footnote": 4,
+      "text_block": 36,
+      "page_number": 1,
+      "text_mask": 1,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "newspaper",
+      "language": "english",
+      "layout": "other_layout",
+      "special_issue": [
+        "table_fewer_line",
+        "table_horizontal",
+        "table_span"
+      ]
+    },
+    "selection": "complex_table"
+  },
+  {
+    "page": "id_exampaper_27_indoor_light_top_bend-in.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/id_exampaper_27_indoor_light_top_bend-in.JPEG",
+    "markdown": "id_exampaper_27_indoor_light_top_bend-in.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "text_block": 14,
+      "equation_isolated": 19
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "selection": "formula"
+  },
+  {
+    "page": "id_newspaper_49.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/id_newspaper_49.jpg",
+    "markdown": "id_newspaper_49.md",
+    "width": 6945,
+    "height": 12142,
+    "counts": {
+      "header": 4,
+      "figure": 3,
+      "title": 13,
+      "text_block": 56,
+      "figure_caption": 2
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "selection": "high_resolution"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "expected": 2720,
+  "aggregate_scored": 2706,
+  "scored_digital": 676,
+  "scored_photo": 2030,
+  "scored_by_language": {
+    "ar": 160,
+    "de": 160,
+    "en": 160,
+    "es": 160,
+    "fr": 160,
+    "hi": 160,
+    "id": 160,
+    "it": 160,
+    "jp": 160,
+    "ko": 160,
+    "nl": 159,
+    "pt": 156,
+    "ru": 159,
+    "th": 156,
+    "vi": 160,
+    "zh": 160,
+    "zh-CHT": 156
+  },
+  "unscored_pages": [
+    "nl_book_2",
+    "pt_textbook_24",
+    "pt_textbook_24_indoor_left",
+    "pt_textbook_24_indoor_top_hold",
+    "pt_textbook_24_outdoor_oblique_hold",
+    "ru_newspaper_8_indoor_light_top_screen_blur.JPG",
+    "th_textbook_16",
+    "th_textbook_16_indoor_light_oblique_wrinkle",
+    "th_textbook_16_indoor_light_top_wrinkle_hold",
+    "th_textbook_16_outdoor_light_right_bend-in_crease",
+    "zh-CHT_slide_14",
+    "zh-CHT_slide_14_indoor_light_right",
+    "zh-CHT_slide_14_indoor_light_right_crease_bend-in",
+    "zh-CHT_slide_14_outdoor_underexposure_flashlight-on_right_crease"
+  ],
+  "unscored_pages_with_text_rows": {
+    "nl_book_2": [
+      "nl_book"
+    ],
+    "ru_newspaper_8_indoor_light_top_screen_blur.JPG": [
+      "ru_newspaper_8_indoor_light_top_screen_blur"
+    ]
+  },
+  "reference_aggregate_key_counts": {
+    "All": 2716,
+    "digit": 679,
+    "photo": 2030
+  },
+  "reference_non_page_keys": {
+    "All": [
+      "id_exampaper_27_indoor_light_top_bend-in_[14, 15, 17, 20]",
+      "id_exampaper_27_indoor_light_top_wrinkle_shadow_[14, 15, 17]",
+      "id_note_41_indoor_light_right_bend-out_[25, 26, 27, 32]",
+      "id_note_41_indoor_light_right_bend-out_[28, 30, 31]",
+      "jp_slide_7_outdoor_light_shadow_top_crease_[1, 2, 3, 4, 5, 6, 7]",
+      "vi_slide_12_[3, 4]",
+      "vi_slide_12_[5, 6]",
+      "vi_textbook_31_[9, 12]",
+      "vi_textbook_31_bend-in_blur_crease_hold_outdoor_shadow_top_[10, 12]",
+      "vi_textbook_31_bend-out_crease_indoor_top_[10, 12]"
+    ],
+    "digit": [
+      "vi_slide_12_[3, 4]",
+      "vi_slide_12_[5, 6]",
+      "vi_textbook_31_[9, 12]"
+    ],
+    "photo": []
+  }
+}

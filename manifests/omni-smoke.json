@@ -1,0 +1,205 @@
+[
+  {
+    "page": "PPT_11.2013EvaluatingTraineeteacherproficiency_page_029.png",
+    "image": "datasets/omni/images/PPT_11.2013EvaluatingTraineeteacherproficiency_page_029.png",
+    "markdown": "PPT_11.2013EvaluatingTraineeteacherproficiency_page_029.md",
+    "width": 2000,
+    "height": 1500,
+    "counts": {
+      "text_block": 2,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "PPT2PDF",
+      "language": "english",
+      "layout": "single_column",
+      "special_issue": [
+        "None"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "simple_text"
+  },
+  {
+    "page": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png",
+    "image": "datasets/omni/images/newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png",
+    "markdown": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.md",
+    "width": 2394,
+    "height": 4342,
+    "counts": {
+      "figure": 1,
+      "figure_footnote": 1,
+      "figure_caption": 1,
+      "title": 110,
+      "text_block": 118,
+      "table_caption": 34,
+      "table": 26,
+      "unknown_mask": 1,
+      "table_footnote": 3,
+      "abandon": 1,
+      "header": 3,
+      "page_number": 1
+    },
+    "attributes": {
+      "data_source": "newspaper",
+      "language": "english",
+      "layout": "other_layout",
+      "special_issue": [
+        "table_full_line",
+        "table_horizontal",
+        "table_with_img"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "complex_table"
+  },
+  {
+    "page": "yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg",
+    "image": "datasets/omni/images/yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg",
+    "markdown": "yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.md",
+    "width": 1700,
+    "height": 2200,
+    "counts": {
+      "equation_caption": 58,
+      "equation_isolated": 72,
+      "text_block": 5,
+      "header": 1,
+      "page_number": 1,
+      "footer": 1
+    },
+    "attributes": {
+      "data_source": "book",
+      "language": "english",
+      "layout": "three_column",
+      "special_issue": [
+        "None"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "formula"
+  },
+  {
+    "page": "jiaocaineedrop_jiaocai_needrop_en_3222.jpg",
+    "image": "datasets/omni/images/jiaocaineedrop_jiaocai_needrop_en_3222.jpg",
+    "markdown": "jiaocaineedrop_jiaocai_needrop_en_3222.md",
+    "width": 10142,
+    "height": 14342,
+    "counts": {
+      "title": 2,
+      "text_block": 5
+    },
+    "attributes": {
+      "data_source": "colorful_textbook",
+      "language": "simplified_chinese",
+      "layout": "single_column",
+      "special_issue": [
+        "None"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "high_resolution"
+  },
+  {
+    "page": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_008.png",
+    "image": "datasets/omni/images/PPT_LEP power point presentation-English-FINAL-10-31-07_page_008.png",
+    "markdown": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_008.md",
+    "width": 2000,
+    "height": 1500,
+    "counts": {
+      "title": 3,
+      "text_block": 2,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "PPT2PDF",
+      "language": "english",
+      "layout": "single_column",
+      "special_issue": [
+        "None"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "simple_text"
+  },
+  {
+    "page": "newspaper_Chicago Tribune_0801@magazinesclubnew_page_019.png",
+    "image": "datasets/omni/images/newspaper_Chicago Tribune_0801@magazinesclubnew_page_019.png",
+    "markdown": "newspaper_Chicago Tribune_0801@magazinesclubnew_page_019.md",
+    "width": 2200,
+    "height": 4550,
+    "counts": {
+      "figure_caption": 6,
+      "figure": 13,
+      "title": 11,
+      "table_caption": 17,
+      "table": 13,
+      "table_footnote": 4,
+      "text_block": 36,
+      "page_number": 1,
+      "text_mask": 1,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "newspaper",
+      "language": "english",
+      "layout": "other_layout",
+      "special_issue": [
+        "table_fewer_line",
+        "table_horizontal",
+        "table_span"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "complex_table"
+  },
+  {
+    "page": "yanbaopptmerge_abef2a4978ae4d13e931f0392502bd40.pdf_1287.jpg",
+    "image": "datasets/omni/images/yanbaopptmerge_abef2a4978ae4d13e931f0392502bd40.pdf_1287.jpg",
+    "markdown": "yanbaopptmerge_abef2a4978ae4d13e931f0392502bd40.pdf_1287.md",
+    "width": 1700,
+    "height": 2200,
+    "counts": {
+      "equation_caption": 70,
+      "equation_isolated": 70,
+      "text_block": 41,
+      "header": 1,
+      "page_number": 1,
+      "footer": 1
+    },
+    "attributes": {
+      "data_source": "book",
+      "language": "english",
+      "layout": "three_column",
+      "special_issue": [
+        "None"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "formula"
+  },
+  {
+    "page": "jiaocaineedrop_jiaocai_needrop_en_2263.jpg",
+    "image": "datasets/omni/images/jiaocaineedrop_jiaocai_needrop_en_2263.jpg",
+    "markdown": "jiaocaineedrop_jiaocai_needrop_en_2263.md",
+    "width": 11112,
+    "height": 7925,
+    "counts": {
+      "text_block": 9,
+      "title": 6,
+      "figure": 2,
+      "header": 1,
+      "page_number": 1,
+      "footer": 1
+    },
+    "attributes": {
+      "data_source": "colorful_textbook",
+      "language": "simplified_chinese",
+      "layout": "three_column",
+      "special_issue": [
+        "watermark"
+      ],
+      "subset": "v1.5"
+    },
+    "selection": "high_resolution"
+  }
+]

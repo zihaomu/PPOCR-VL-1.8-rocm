@@ -1,0 +1,38 @@
+[
+  {
+    "round": 1,
+    "concurrency": 4,
+    "seconds": 74.80350938008633,
+    "effective_pages": 16,
+    "failed_pages": 0,
+    "pages_per_second": 0.21389370809732905,
+    "p50_seconds": 12.607196951983497,
+    "p95_seconds": 43.31867158410023,
+    "peak_vram_bytes": 16680665088,
+    "page_log_write_seconds": 0.00038180407136678696
+  },
+  {
+    "round": 2,
+    "concurrency": 4,
+    "seconds": 74.91705752699636,
+    "effective_pages": 16,
+    "failed_pages": 0,
+    "pages_per_second": 0.21356951978839267,
+    "p50_seconds": 12.666483282519039,
+    "p95_seconds": 43.209753820323385,
+    "peak_vram_bytes": 16680665088,
+    "page_log_write_seconds": 0.0003042470198124647
+  },
+  {
+    "round": 3,
+    "concurrency": 4,
+    "seconds": 71.37936409702525,
+    "effective_pages": 16,
+    "failed_pages": 0,
+    "pages_per_second": 0.22415442057246912,
+    "p50_seconds": 11.000525858078618,
+    "p95_seconds": 43.76008624024689,
+    "peak_vram_bytes": 16680665088,
+    "page_log_write_seconds": 0.0003461110172793269
+  }
+]

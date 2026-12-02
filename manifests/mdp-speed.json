@@ -1,0 +1,311 @@
+[
+  {
+    "page": "ar_academicpaper_29.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_29.jpg",
+    "markdown": "ar_academicpaper_29.md",
+    "width": 1654,
+    "height": 2339,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "digital": true,
+    "selection": "simple_text"
+  },
+  {
+    "page": "en_newspaper_49.png",
+    "image": "datasets/mdp/MDPBench_img_public/en_newspaper_49.png",
+    "markdown": "en_newspaper_49.md",
+    "width": 2200,
+    "height": 4550,
+    "counts": {
+      "figure_caption": 6,
+      "figure": 13,
+      "title": 11,
+      "table_caption": 17,
+      "table": 13,
+      "table_footnote": 4,
+      "text_block": 36,
+      "page_number": 1,
+      "text_mask": 1,
+      "header": 1
+    },
+    "attributes": {
+      "data_source": "newspaper",
+      "language": "english",
+      "layout": "other_layout",
+      "special_issue": [
+        "table_fewer_line",
+        "table_horizontal",
+        "table_span"
+      ]
+    },
+    "digital": true,
+    "selection": "complex_table"
+  },
+  {
+    "page": "id_exampaper_27.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/id_exampaper_27.jpg",
+    "markdown": "id_exampaper_27.md",
+    "width": 1655,
+    "height": 2339,
+    "counts": {
+      "text_block": 14,
+      "equation_isolated": 19
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "digital": true,
+    "selection": "formula"
+  },
+  {
+    "page": "zh-CHT_newspaper_15.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/zh-CHT_newspaper_15.jpg",
+    "markdown": "zh-CHT_newspaper_15.md",
+    "width": 10287,
+    "height": 14664,
+    "counts": {
+      "header": 5,
+      "text_block": 234,
+      "figure": 19,
+      "title": 37,
+      "figure_caption": 3
+    },
+    "attributes": {
+      "language": "Traditional-Chinese"
+    },
+    "digital": true,
+    "selection": "high_resolution"
+  },
+  {
+    "page": "ar_academicpaper_31.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_31.jpg",
+    "markdown": "ar_academicpaper_31.md",
+    "width": 1654,
+    "height": 2339,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "digital": true,
+    "selection": "simple_text"
+  },
+  {
+    "page": "es_financialreport_26.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/es_financialreport_26.jpg",
+    "markdown": "es_financialreport_26.md",
+    "width": 1654,
+    "height": 2339,
+    "counts": {
+      "table": 9,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Spanish"
+    },
+    "digital": true,
+    "selection": "complex_table"
+  },
+  {
+    "page": "id_note_41.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/id_note_41.jpg",
+    "markdown": "id_note_41.md",
+    "width": 1120,
+    "height": 1600,
+    "counts": {
+      "header": 2,
+      "title": 3,
+      "equation_isolated": 12,
+      "figure": 2,
+      "text_block": 19,
+      "table_caption": 1,
+      "table": 1
+    },
+    "attributes": {
+      "language": "Indonesian"
+    },
+    "digital": true,
+    "selection": "formula"
+  },
+  {
+    "page": "zh-CHT_newspaper_16.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/zh-CHT_newspaper_16.jpg",
+    "markdown": "zh-CHT_newspaper_16.md",
+    "width": 10287,
+    "height": 14664,
+    "counts": {
+      "header": 5,
+      "title": 23,
+      "text_block": 85,
+      "figure": 4,
+      "figure_caption": 3
+    },
+    "attributes": {
+      "language": "Traditional-Chinese"
+    },
+    "digital": true,
+    "selection": "high_resolution"
+  },
+  {
+    "page": "ar_academicpaper_33_indoor_light_oblique_wrinkle_bend-in.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_33_indoor_light_oblique_wrinkle_bend-in.JPEG",
+    "markdown": "ar_academicpaper_33_indoor_light_oblique_wrinkle_bend-in.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "digital": false,
+    "selection": "simple_text"
+  },
+  {
+    "page": "nl_academicpaper_39_indoor_light_left_crease_shadow.png",
+    "image": "datasets/mdp/MDPBench_img_public/nl_academicpaper_39_indoor_light_left_crease_shadow.png",
+    "markdown": "nl_academicpaper_39_indoor_light_left_crease_shadow.md",
+    "width": 5712,
+    "height": 4284,
+    "counts": {
+      "header": 1,
+      "table_caption": 4,
+      "table": 8,
+      "footer": 2
+    },
+    "attributes": {
+      "language": "Dutch"
+    },
+    "digital": false,
+    "selection": "complex_table"
+  },
+  {
+    "page": "ru_textbook_23_indoor_light_bend-out_oblique.JPG",
+    "image": "datasets/mdp/MDPBench_img_public/ru_textbook_23_indoor_light_bend-out_oblique.JPG",
+    "markdown": "ru_textbook_23_indoor_light_bend-out_oblique.md",
+    "width": 4032,
+    "height": 3024,
+    "counts": {
+      "text_block": 14,
+      "equation_isolated": 9,
+      "equation_caption": 5,
+      "title": 1,
+      "figure": 2,
+      "figure_caption": 2,
+      "footer": 2
+    },
+    "attributes": {
+      "language": "Russian"
+    },
+    "digital": false,
+    "selection": "formula"
+  },
+  {
+    "page": "ko_academicpaper_39_indoor_light_top_wrinkle.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/ko_academicpaper_39_indoor_light_top_wrinkle.jpg",
+    "markdown": "ko_academicpaper_39_indoor_light_top_wrinkle.md",
+    "width": 5712,
+    "height": 4284,
+    "counts": {
+      "table_caption": 1,
+      "table": 1,
+      "title": 1,
+      "text_block": 1,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Korean"
+    },
+    "digital": false,
+    "selection": "high_resolution"
+  },
+  {
+    "page": "ar_academicpaper_37_indoor_light_shadow_top_crease.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/ar_academicpaper_37_indoor_light_shadow_top_crease.JPEG",
+    "markdown": "ar_academicpaper_37_indoor_light_shadow_top_crease.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "header": 2,
+      "text_block": 2,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Arabic"
+    },
+    "digital": false,
+    "selection": "simple_text"
+  },
+  {
+    "page": "es_financialreport_27_indoor_light_top_bend-out.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/es_financialreport_27_indoor_light_top_bend-out.jpg",
+    "markdown": "es_financialreport_27_indoor_light_top_bend-out.md",
+    "width": 2275,
+    "height": 1279,
+    "counts": {
+      "table": 6,
+      "footer": 1
+    },
+    "attributes": {
+      "language": "Spanish"
+    },
+    "digital": false,
+    "selection": "complex_table"
+  },
+  {
+    "page": "en_textbook_10_indoor_light_down_crease.JPEG",
+    "image": "datasets/mdp/MDPBench_img_public/en_textbook_10_indoor_light_down_crease.JPEG",
+    "markdown": "en_textbook_10_indoor_light_down_crease.md",
+    "width": 1536,
+    "height": 2048,
+    "counts": {
+      "text_block": 13,
+      "equation_isolated": 8,
+      "equation_caption": 5,
+      "figure": 1,
+      "figure_caption": 1,
+      "title": 1,
+      "header": 2,
+      "page_number": 1,
+      "footer": 1
+    },
+    "attributes": {
+      "data_source": "colorful_textbook",
+      "language": "english",
+      "layout": "single_column",
+      "special_issue": [
+        "colorful_backgroud"
+      ]
+    },
+    "digital": false,
+    "selection": "formula"
+  },
+  {
+    "page": "ko_academicpaper_40_indoor_light_top.jpg",
+    "image": "datasets/mdp/MDPBench_img_public/ko_academicpaper_40_indoor_light_top.jpg",
+    "markdown": "ko_academicpaper_40_indoor_light_top.md",
+    "width": 5712,
+    "height": 4284,
+    "counts": {
+      "text_block": 3,
+      "title": 1,
+      "footer": 2
+    },
+    "attributes": {
+      "language": "Korean"
+    },
+    "digital": false,
+    "selection": "high_resolution"
+  }
+]

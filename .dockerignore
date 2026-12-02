@@ -1,0 +1,6 @@
+**
+!manifests/
+!manifests/omni-requirements.txt
+!manifests/mdp-requirements.txt
+!env/
+!env/scorer.Dockerfile
