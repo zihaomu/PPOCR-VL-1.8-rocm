@@ -1,0 +1,22 @@
+{
+  "use_doc_preprocessor": false,
+  "use_doc_orientation_classify": false,
+  "use_doc_unwarping": false,
+  "use_layout_detection": true,
+  "use_crop_margin": false,
+  "layout_threshold": 0.3,
+  "layout_shape_mode": "auto",
+  "markdown_ignore_labels": [],
+  "merge_layout_blocks": true,
+  "format_block_content": false,
+  "use_layout_deform": true,
+  "layout_deform_conf_thresh": 0.9,
+  "layout_deform_min_roll": 2,
+  "layout_deform_min_shear": 2,
+  "layout_deform_min_keystone": 2,
+  "prettify_markdown": false,
+  "show_formula_number": false,
+  "return_markdown_images": false,
+  "visualize": false,
+  "temperature": 0
+}

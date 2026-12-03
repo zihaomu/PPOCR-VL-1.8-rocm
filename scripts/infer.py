@@ -2,6 +2,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from collections import Counter
 from functools import partial
+from inspect import signature
 import json
 import os
 from multiprocessing import get_context
@@ -19,6 +20,24 @@ LOCAL = threading.local()
 INIT = threading.Lock()
 
 
+def read_request_options(path):
+    options = json.loads(path.read_text())
+    rendering = {
+        "pretty": options.pop("prettify_markdown"),
+        "show_formula_number": options.pop("show_formula_number"),
+    }
+    for name in ("return_markdown_images", "visualize"):
+        if options.pop(name) is not False:
+            raise ValueError(f"The benchmark requires {name}=false")
+    use_doc_preprocessor = options.pop("use_doc_preprocessor")
+    if use_doc_preprocessor != (options["use_doc_orientation_classify"] or options["use_doc_unwarping"]):
+        raise ValueError("Document preprocessing options are inconsistent")
+    accepted = set(signature(PaddleOCRVL.predict_iter).parameters) - {"self", "input", "kwargs"}
+    if unknown := options.keys() - accepted - {"use_crop_margin"}:
+        raise ValueError(f"Unrecognized inference options: {sorted(unknown)}")
+    return options, rendering, use_doc_preprocessor
+
+
 def make_pipeline():
     return PaddleOCRVL(
         pipeline_version="v1.8",
@@ -32,17 +51,29 @@ def make_pipeline():
     )
 
 
-def initialize_process():
+def initialize_process(request=None):
     cv2.setNumThreads(1)
     LOCAL.pipeline = make_pipeline()
+    LOCAL.request = request
 
 
-def parse(pipeline, path):
-    pages = list(pipeline.predict_iter(str(path)))
+def parse(pipeline, path, request=None):
+    options = request[0] if request is not None else {}
+    pages = list(pipeline.predict_iter(str(path), **options))
     if len(pages) != 1:
         raise ValueError(f"Expected a single result, received {len(pages)}")
     result = pages[0]
-    markdown = result.markdown["markdown_texts"]
+    if request is None:
+        markdown = result.markdown["markdown_texts"]
+    else:
+        _, rendering, use_doc_preprocessor = request
+        settings = result["model_settings"]
+        if settings["use_doc_preprocessor"] != use_doc_preprocessor:
+            raise ValueError("Prediction used different document preprocessing")
+        for name in settings.keys() & options.keys():
+            if settings[name] != options[name]:
+                raise ValueError(f"Prediction used {name}={settings[name]!r}, expected {options[name]!r}")
+        markdown = result._to_markdown(**rendering)["markdown_texts"]
     if not isinstance(markdown, str):
         raise TypeError("Expected Markdown text")
     return markdown, result
@@ -52,7 +83,7 @@ def one(row, predictions):
     start = time.perf_counter()
     record = {"page": row["page"], "started_monotonic": start}
     try:
-        markdown, result = parse(LOCAL.pipeline, ROOT / row["image"])
+        markdown, result = parse(LOCAL.pipeline, ROOT / row["image"], LOCAL.request)
         elapsed = time.perf_counter() - start
         labels = Counter(block.label for block in result["parsing_res_list"])
         empty_markdown = not markdown.strip()
@@ -69,7 +100,7 @@ def one(row, predictions):
     return record
 
 
-def run(rows, workers, rounds, output, speed, processes):
+def run(rows, workers, rounds, output, speed, processes, request=None):
     output.mkdir(parents=True, exist_ok=True)
     predictions = None if speed else output / "markdown"
     if predictions:
@@ -82,7 +113,8 @@ def run(rows, workers, rounds, output, speed, processes):
     def initialize():
         with INIT:
             LOCAL.pipeline = make_pipeline()
-        parse(LOCAL.pipeline, ROOT / "manifests/warmup.png")
+            LOCAL.request = request
+        parse(LOCAL.pipeline, ROOT / "manifests/warmup.png", request)
         return threading.get_ident()
 
     cv2.setNumThreads(1)
@@ -98,7 +130,8 @@ def run(rows, workers, rounds, output, speed, processes):
 
     if processes:
         executor = ProcessPoolExecutor(
-            max_workers=workers, mp_context=get_context("spawn"), initializer=initialize_process
+            max_workers=workers, mp_context=get_context("spawn"),
+            initializer=initialize_process, initargs=(request,),
         )
     else:
         executor = ThreadPoolExecutor(max_workers=workers)
@@ -192,13 +225,20 @@ def main():
     parser.add_argument("--rounds", type=int, default=1)
     parser.add_argument("--dump-config", type=Path)
     parser.add_argument("--processes", action="store_true", help="Run accuracy clients in independent processes")
+    parser.add_argument("--request-options", type=Path)
     args = parser.parse_args()
     if args.speed and args.processes:
         parser.error("Speed uses persistent pre-warmed clients")
+    request = read_request_options(args.request_options) if args.request_options else None
+    if request is not None and "use_crop_margin" in request[0]:
+        from paddlex.inference.pipelines.paddleocr_vl.pipeline import _PaddleOCRVLPipeline
+
+        if "use_crop_margin" not in signature(_PaddleOCRVLPipeline.predict).parameters:
+            parser.error("Apply the PaddleX formula crop margin patch with env/bootstrap.sh")
     if args.dump_config:
         pipeline = make_pipeline()
         pipeline.export_paddlex_config_to_yaml(str(args.dump_config))
-    run(json.loads(args.manifest.read_text()), args.workers, args.rounds, args.output, args.speed, args.processes)
+    run(json.loads(args.manifest.read_text()), args.workers, args.rounds, args.output, args.speed, args.processes, request)
 
 
 if __name__ == "__main__":

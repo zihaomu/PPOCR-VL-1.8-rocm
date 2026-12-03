@@ -21,6 +21,10 @@ checkout() {
   git -C "$target" checkout --detach "$revision"
 }
 checkout https://github.com/scyyh11/PaddleX.git "$PADDLEX_COMMIT" src/PaddleX
+crop_patch="$WORKSPACE/patches/paddlex-use-crop-margin.patch"
+if ! git -C src/PaddleX apply --reverse --check "$crop_patch" 2>/dev/null; then
+  git -C src/PaddleX apply "$crop_patch"
+fi
 checkout https://github.com/scyyh11/PaddleOCR.git "$PADDLEOCR_COMMIT" src/PaddleOCR
 checkout https://github.com/opendatalab/OmniDocBench.git "$OMNI_EVAL_COMMIT" src/OmniDocBench
 if [[ ! -d src/mdp-reference/MDPBench ]]; then

@@ -4,28 +4,28 @@ Model Summary For: markdown_result
 
 [Latin]
   DE: 92.9
-  EN: 91.6
-  ES: 83.9
-  FR: 84.9
-  ID: 89.1
-  IT: 92.1
-  NL: 90.0
-  PT: 90.3
-  VI: 87.2
-  Avg: 89.1
+  EN: 93.9
+  ES: 85.1
+  FR: 85.6
+  ID: 90.0
+  IT: 93.4
+  NL: 92.3
+  PT: 92.6
+  VI: 89.2
+  Avg: 90.6
 
 [Non-Latin]
-  AR: 93.0
-  HI: 93.2
-  JP: 83.4
-  KO: 91.3
-  RU: 87.9
-  TH: 85.3
-  ZH: 93.7
-  ZH-T: 83.5
-  Avg: 88.9
+  AR: 92.8
+  HI: 93.7
+  JP: 85.0
+  KO: 94.3
+  RU: 90.2
+  TH: 88.0
+  ZH: 94.8
+  ZH-T: 85.6
+  Avg: 90.5
 
 [Overall]
-  All   : 89.0
-  Digit.: 92.2
-  Photo.: 88.0
+  All   : 90.6
+  Digit.: 93.3
+  Photo.: 89.7

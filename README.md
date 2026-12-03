@@ -6,51 +6,43 @@ Measured on a single Radeon AI PRO R9700 on December 2, 2026. PP-DocLayoutV4 run
 
 ## Accuracy
 
-**Official 1.8 scores are pending.** As of December 2, 2026, we found no public PaddlePaddle results for PaddleOCR-VL-1.8 on either benchmark. The 1.8 scores below come from this repository's R9700 run. Published reference scores are for 1.6. [PaddleOCR Releases](https://github.com/PaddlePaddle/PaddleOCR/releases) · [OmniDocBench leaderboard](https://github.com/opendatalab/OmniDocBench) · [MDPBench leaderboard](https://github.com/Yuliang-Liu/MultimodalOCR/blob/main/MDPBench/README.md#main-results)
+These are our measurements from one R9700 using the model authors’ evaluation settings for PaddleOCR-VL-1.8. The same settings were used for accuracy and speed. [Exact settings](manifests/author-config.json)
 
-| Dataset | Pages tested | R9700 measured Overall ↑ | Official 1.8 Overall | Inference failures |
+| Dataset | Pages tested | R9700 measured Overall ↑ | Inference failures |
+|---|---:|---:|---:|
+| OmniDocBench v1.6_full | 1,651 | **97.39** | 0 |
+| MDPBench public | 2,720 | **90.55** | 0 |
+
+| Dataset | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Reading Order Edit ↓ |
 |---|---:|---:|---:|---:|
-| OmniDocBench v1.6_full | 1,651 | **97.01** | Pending | 0 |
-| MDPBench public | 2,720 | **89.0** | Pending | 0 |
+| OmniDocBench v1.6_full | 0.0266 | 98.22 | 96.60 | 0.1132 |
 
-| OmniDocBench v1.6_full | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Reading Order Edit ↓ |
+Lower is better for **Text Edit ↓** and **Reading Order Edit ↓**. Higher is better for **Formula CDM ↑**, which measures formula character matching, and **Table TEDS ↑**, which measures similarity in table structure and content. [OmniDocBench metric definitions](https://github.com/opendatalab/OmniDocBench/tree/3b9b0bb6c778fff2a28c9123e2616443f1888296#evaluation)
+
+| Dataset | Digital ↑ | Photographed ↑ | Latin ↑ | Non-Latin ↑ |
 |---|---:|---:|---:|---:|
-| PaddleOCR-VL-1.8 · R9700 | 0.0349 | 97.9359 | 96.5785 | 0.1169 |
-| PaddleOCR-VL-1.6 · OmniDocBench leaderboard | 0.0326 | 97.5304 | 94.7619 | 0.1278 |
+| MDPBench public | 93.31 | 89.72 | 90.6 | 90.5 |
 
-**How to read the metrics** · Lower is better for **Text Edit ↓** and **Reading Order Edit ↓**, which measure edit distance. Higher is better for **Formula CDM ↑**, which measures formula character matching, and **Table TEDS ↑**, which measures similarity in table structure and content. [OmniDocBench metric definitions](https://github.com/opendatalab/OmniDocBench/tree/3b9b0bb6c778fff2a28c9123e2616443f1888296#evaluation)
-
-| MDPBench public | Digital ↑ | Photographed ↑ | Latin ↑ | Non-Latin ↑ |
-|---|---:|---:|---:|---:|
-| PaddleOCR-VL-1.8 · R9700 | 92.2 | 88.0 | 89.1 | 88.9 |
-| PaddleOCR-VL-1.6 · MDPBench leaderboard | 87.1 | 76.3 | 81.4 | 76.1 |
-
-OmniDocBench matched all 1,651 pages, including three pages for which the pipeline returned empty Markdown. MDPBench produced predictions for all 2,720 pages. Its reference aggregation covered 2,706 original page IDs. Of the remaining 14 pages, 12 had no entries that contributed to Overall, and two had normalized text score keys that differed from their original page IDs. See the evaluation denominators and language results in the following files. [OmniDocBench score summary](results/omni-accuracy.json) · [MDPBench aggregate results](results/mdp-aggregate.txt) · [MDPBench page coverage](results/mdp-score-coverage.json)
-
-### Published reference scores
-
-| Source | Model version | Dataset | Overall ↑ |
-|---|---|---|---:|
-| PaddleOCR release notes | PaddleOCR-VL-1.6 | OmniDocBench v1.6 | 96.33 |
-| OmniDocBench leaderboard | PaddleOCR-VL-1.6 | OmniDocBench v1.6_full | 96.34 |
-| MDPBench leaderboard | PaddleOCR-VL-1.6 | MDPBench public | 78.9 |
-
-Published reference scores are available from these sources. [PaddleOCR v3.6.0 release notes](https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.6.0) · [OmniDocBench leaderboard](https://github.com/opendatalab/OmniDocBench) · [MDPBench leaderboard](https://github.com/Yuliang-Liu/MultimodalOCR/blob/5770b5c93855027207b3d6511f11d108853a18c3/MDPBench/README.md)
+OmniDocBench matched all 1,651 pages, including two that returned empty Markdown. MDPBench produced nonempty Markdown for all 2,720 pages. Its reference aggregation covered 2,705 original page IDs, while 15 pages had no Overall score. [OmniDocBench scores](results/omni-accuracy.json) · [MDPBench scores](results/mdp-accuracy.json) · [MDPBench language groups](results/mdp-aggregate.txt) · [MDPBench score coverage](results/mdp-score-coverage.json)
 
 ## Single-GPU end-to-end speed
 
 | Dataset | Page concurrency | Pages/s ↑ | P50 s/page ↓ | P95 s/page ↓ | Successful/submitted pages | Peak VRAM |
 |---|---:|---:|---:|---:|---:|---:|
-| OmniDocBench | 1 | **0.178** | 5.205 | 11.954 | 48/48 | 15.535 GiB |
-| OmniDocBench | 4 | **0.275** | 11.745 | 30.980 | 48/48 | 15.535 GiB |
-| MDPBench | 1 | **0.115** | 5.312 | 25.396 | 48/48 | 15.535 GiB |
-| MDPBench | 4 | **0.214** | 12.607 | 43.319 | 48/48 | 15.535 GiB |
+| OmniDocBench | 1 | **0.177** | 5.248 | 12.151 | 48/48 | 15.607 GiB |
+| OmniDocBench | 4 | **0.274** | 11.530 | 31.258 | 48/48 | 15.607 GiB |
+| MDPBench | 1 | **0.116** | 5.217 | 25.407 | 48/48 | 15.607 GiB |
+| MDPBench | 4 | **0.218** | 12.314 | 43.579 | 48/48 | 15.607 GiB |
 
 Each dataset uses a fixed set of 16 pages covering simple text, complex tables, formulas, and high-resolution inputs. Each concurrency setting uses one warm-up pass on the same list, followed by three timed rounds. Timing starts at local image submission and ends when the final Markdown returns. It covers layout detection, cropping, VLM inference, and Markdown assembly. Model loading, downloads, scoring, and disk writes are timed separately. The table shows the median across the three rounds for each metric. P95 uses linear interpolation within each round, and VRAM is sampled every 100 ms on the physical device. [Fixed page lists](manifests/) · [Raw round and page timings](results/)
 
-The run used physical GPU 0 at PCI `0000:03:00.0`. The host AMDGPU driver shipped with Linux `7.0.0-43-generic`, and the host used ROCm `7.2.0`. The inference image used ROCm `7.2.3`, PyTorch `2.10.0+git8514f05`, and vLLM `0.23.0`. Inference used TP=1, a 16,384-token context limit, and a GPU memory utilization setting of 0.50. Prefix caching and the multimodal processor cache were disabled. Each CPU pipeline instance used four threads and a maximum of 16 concurrent crop-recognition requests. Page orientation classification, dewarping, layout deformation, chart recognition, and seal recognition were disabled by default. [Inference entry point](scripts/infer.py) · [vLLM launch arguments](env/serve.sh)
+The run used physical GPU 0 at PCI `0000:03:00.0`. The host AMDGPU driver shipped with Linux `7.0.0-43-generic`, and the host used ROCm `7.2.0`. The inference image used ROCm `7.2.3`, PyTorch `2.10.0+git8514f05`, and vLLM `0.23.0`. Inference used TP=1, a 16,384-token context limit, and a GPU memory utilization setting of 0.50. Prefix caching and the multimodal processor cache were disabled. Each CPU pipeline instance used four threads and a maximum of 16 concurrent crop-recognition requests. V4 layout deformation was enabled. Page orientation classification, document unwarping, chart recognition, and seal recognition were disabled. [Inference entry point](scripts/infer.py) · [vLLM launch arguments](env/serve.sh)
 
 ## Reproduce the benchmark
+
+### Evaluation settings used for the reported run
+
+The sample, full accuracy, and speed commands below load the same 20 settings from the model authors’ evaluation configuration. The run enabled V4 layout deformation with confidence `0.9` and roll, shear, and keystone thresholds of `2`. It used layout threshold `0.3`, `auto` layout shape, block merging, `markdown_ignore_labels=[]`, and temperature `0`. Document orientation classification, document unwarping, formula margin cropping, Markdown prettification, formula numbering, image return, and visualization were disabled. The bootstrap step applies the PaddleX patch that implements `use_crop_margin=false` at the pinned revision. [Complete JSON configuration](manifests/author-config.json) · [PaddleX patch](patches/paddlex-use-crop-margin.patch)
 
 ### 1. Set up the workspace and Docker
 
@@ -120,17 +112,17 @@ curl -fsS http://127.0.0.1:18118/health
 for dataset in omni mdp; do
   env/pipeline.sh scripts/manifests.py "$dataset" --selection smoke
   env/pipeline.sh scripts/manifests.py "$dataset" --selection full
-  env/accuracy.sh "$dataset" smoke 2 > "logs/$dataset-smoke-infer.log" 2>&1
-  env/score.sh "$dataset" smoke > "logs/$dataset-smoke-score.log" 2>&1
-  env/pipeline.sh scripts/check_cdm.py "$dataset"
+  env/accuracy.sh "$dataset" author-smoke 2 > "logs/$dataset-author-smoke-infer.log" 2>&1
+  env/score.sh "$dataset" author-smoke > "logs/$dataset-author-smoke-score.log" 2>&1
+  env/pipeline.sh scripts/check_cdm.py "$dataset" --phase author-smoke
 done
 for dataset in omni mdp; do
-  env/accuracy.sh "$dataset" full 12 > "logs/$dataset-full-infer.log" 2>&1
-  { time env/score.sh "$dataset" full; } > "logs/$dataset-full-score.log" 2>&1
+  env/accuracy.sh "$dataset" author-config 12 > "logs/$dataset-author-config-infer.log" 2>&1
+  { time env/score.sh "$dataset" author-config; } > "logs/$dataset-author-config-score.log" 2>&1
 done
 ```
 
-The sample check opens formula PNGs for both ground truth and predictions and verifies character bounding boxes and positive CDM scores. Full inference saves per-page Markdown, errors, and coverage. Resumed runs skip predictions already on disk. The official OmniDocBench evaluator writes its summary to `artifacts/omni/full/result/markdown_quick_match_run_summary.json`. The MDPBench reference aggregator writes to `artifacts/mdp/full/aggregate.txt`, with coverage details in `artifacts/mdp/full/score-coverage.json`. [OmniDocBench sample CDM check](results/omni-cdm-smoke.json) · [MDPBench sample CDM check](results/mdp-cdm-smoke.json)
+The sample check opens formula PNGs for both ground truth and predictions and verifies character bounding boxes and positive CDM scores. Full inference saves per-page Markdown, errors, and coverage. Resumed runs skip predictions already on disk. Archive `artifacts/<dataset>/author-config/` before a fresh rerun. The official OmniDocBench evaluator writes its summary to `artifacts/omni/author-config/result/markdown_quick_match_run_summary.json`. The MDPBench reference aggregator writes to `artifacts/mdp/author-config/aggregate.txt`, with coverage details in `artifacts/mdp/author-config/score-coverage.json`. [OmniDocBench sample CDM check](results/omni-cdm-smoke.json) · [MDPBench sample CDM check](results/mdp-cdm-smoke.json)
 
 ### 4. Run the speed tests
 
@@ -138,8 +130,8 @@ Run the speed tests after accuracy inference and scoring have finished. The scri
 
 ```bash
 for dataset in omni mdp; do
-  env/speed.sh "$dataset" > "logs/$dataset-speed.log" 2>&1
+  env/speed.sh "$dataset" author-config > "logs/$dataset-author-config-speed.log" 2>&1
 done
 ```
 
-Each group writes `summary.json`, `round-*.jsonl`, per-round failure records, and `gpu-vram.jsonl` under `artifacts/<dataset>/speed-c<concurrency>/`. Use `Ctrl-C` to stop the foreground vLLM service or run `docker stop ppocr-vl18-bench` in another terminal using the same Docker socket.
+Each group writes `summary.json`, `round-*.jsonl`, per-round failure records, and `gpu-vram.jsonl` under `artifacts/<dataset>/author-config/speed-c<concurrency>/`. Use `Ctrl-C` to stop the foreground vLLM service or run `docker stop ppocr-vl18-bench` in another terminal using the same Docker socket.

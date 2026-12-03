@@ -2,7 +2,19 @@
 set -euo pipefail
 source "$(dirname "$0")/setup.sh"
 dataset=$1
+phase=${2:-full}
 idle="$WORKSPACE/logs/$dataset-speed-preflight.log"
+out="artifacts/$dataset"
+request=()
+case "$phase" in
+  full) ;;
+  author-config)
+    out="$out/author-config"
+    idle="$WORKSPACE/logs/$dataset-author-config-speed-preflight.log"
+    request=(--request-options manifests/author-config.json)
+    ;;
+  *) exit 2 ;;
+esac
 {
   stable=0
   start=$SECONDS
@@ -24,5 +36,5 @@ idle="$WORKSPACE/logs/$dataset-speed-preflight.log"
 } > "$idle" 2>&1
 for concurrency in 1 4; do
   env/pipeline.sh scripts/infer.py "manifests/$dataset-speed.json" \
-    "artifacts/$dataset/speed-c$concurrency" --workers "$concurrency" --speed --rounds 3
+    "$out/speed-c$concurrency" --workers "$concurrency" --speed --rounds 3 "${request[@]}"
 done

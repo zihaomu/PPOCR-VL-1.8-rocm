@@ -6,51 +6,43 @@
 
 ## 精度
 
-**官方 1.8 成绩待确认。** 截至 2026 年 12 月 2 日，尚未查到飞桨公开的 PaddleOCR-VL-1.8 在这两套基准上的成绩。下表的 1.8 分数来自本仓库的 R9700 实测，公开对照值来自 1.6。 [PaddleOCR 发布记录](https://github.com/PaddlePaddle/PaddleOCR/releases) · [OmniDocBench 榜单](https://github.com/opendatalab/OmniDocBench) · [MDPBench 榜单](https://github.com/Yuliang-Liu/MultimodalOCR/blob/main/MDPBench/README.md#main-results)
+以下为本仓库在单张 R9700 上按模型作者的 PaddleOCR-VL-1.8 评测参数所得的实测结果。精度和测速均使用同一套参数。[完整参数](manifests/author-config.json)
 
-| 数据集 | 实测页数 | R9700 实测 Overall ↑ | 官方 1.8 Overall | 推理失败 |
+| 数据集 | 实测页数 | R9700 实测 Overall ↑ | 推理失败 |
+|---|---:|---:|---:|
+| OmniDocBench v1.6_full | 1,651 | **97.39** | 0 |
+| MDPBench public | 2,720 | **90.55** | 0 |
+
+| 数据集 | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Reading Order Edit ↓ |
 |---|---:|---:|---:|---:|
-| OmniDocBench v1.6_full | 1,651 | **97.01** | 待确认 | 0 |
-| MDPBench public | 2,720 | **89.0** | 待确认 | 0 |
+| OmniDocBench v1.6_full | 0.0266 | 98.22 | 96.60 | 0.1132 |
 
-| OmniDocBench v1.6_full | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Reading Order Edit ↓ |
+**Text Edit ↓** 与 **Reading Order Edit ↓** 是编辑距离，越低越好。**Formula CDM ↑** 衡量公式字符匹配程度，**Table TEDS ↑** 衡量表格结构和内容的相似度，两项均越高越好。[OmniDocBench 指标定义](https://github.com/opendatalab/OmniDocBench/tree/3b9b0bb6c778fff2a28c9123e2616443f1888296#evaluation)
+
+| 数据集 | Digital ↑ | Photographed ↑ | Latin ↑ | Non-Latin ↑ |
 |---|---:|---:|---:|---:|
-| PaddleOCR-VL-1.8 · R9700 | 0.0349 | 97.9359 | 96.5785 | 0.1169 |
-| PaddleOCR-VL-1.6 · OmniDocBench 榜单 | 0.0326 | 97.5304 | 94.7619 | 0.1278 |
+| MDPBench public | 93.31 | 89.72 | 90.6 | 90.5 |
 
-**指标方向** · **Text Edit ↓** 与 **Reading Order Edit ↓** 是编辑距离，越低越好。**Formula CDM ↑** 衡量公式字符匹配程度，**Table TEDS ↑** 衡量表格结构和内容的相似度，两项均越高越好。 [OmniDocBench 指标定义](https://github.com/opendatalab/OmniDocBench/tree/3b9b0bb6c778fff2a28c9123e2616443f1888296#evaluation)
-
-| MDPBench public | Digital ↑ | Photographed ↑ | Latin ↑ | Non-Latin ↑ |
-|---|---:|---:|---:|---:|
-| PaddleOCR-VL-1.8 · R9700 | 92.2 | 88.0 | 89.1 | 88.9 |
-| PaddleOCR-VL-1.6 · MDPBench 榜单 | 87.1 | 76.3 | 81.4 | 76.1 |
-
-OmniDocBench 的评分匹配覆盖全部 1,651 页，含 3 页产线正常返回的空 Markdown。MDPBench 的 2,720 页均有预测，参考聚合覆盖 2,706 个实际页 ID。其余 14 页中，12 页没有进入 Overall 的评测条目，2 页的文本分数键在参考代码归一化后与原页 ID 不一致。详细分母和语言分组见 [OmniDocBench 评分摘要](results/omni-accuracy.json) · [MDPBench 聚合输出](results/mdp-aggregate.txt) · [MDPBench 页覆盖率](results/mdp-score-coverage.json)。
-
-### 已公开的官方成绩
-
-| 来源 | 模型版本 | 数据集 | Overall ↑ |
-|---|---|---|---:|
-| PaddleOCR 发布说明 | PaddleOCR-VL-1.6 | OmniDocBench v1.6 | 96.33 |
-| OmniDocBench 榜单 | PaddleOCR-VL-1.6 | OmniDocBench v1.6_full | 96.34 |
-| MDPBench 榜单 | PaddleOCR-VL-1.6 | MDPBench public | 78.9 |
-
-公开分数来自以下来源。 [PaddleOCR v3.6.0 发布说明](https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.6.0) · [OmniDocBench 榜单](https://github.com/opendatalab/OmniDocBench) · [MDPBench 榜单](https://github.com/Yuliang-Liu/MultimodalOCR/blob/5770b5c93855027207b3d6511f11d108853a18c3/MDPBench/README.md)
+OmniDocBench 评分匹配覆盖全部 1,651 页，含 2 页正常返回的空 Markdown。MDPBench 的 2,720 页均生成非空 Markdown，参考聚合覆盖 2,705 个实际页 ID，另有 15 页未产生 Overall 分值。[OmniDocBench 评分](results/omni-accuracy.json) · [MDPBench 评分](results/mdp-accuracy.json) · [MDPBench 语言分组](results/mdp-aggregate.txt) · [MDPBench 评分覆盖率](results/mdp-score-coverage.json)
 
 ## 单卡端到端速度
 
 | 数据集 | 页面并发 | 页/秒 ↑ | P50 秒/页 ↓ | P95 秒/页 ↓ | 成功/提交页次 | 峰值显存 |
 |---|---:|---:|---:|---:|---:|---:|
-| OmniDocBench | 1 | **0.178** | 5.205 | 11.954 | 48/48 | 15.535 GiB |
-| OmniDocBench | 4 | **0.275** | 11.745 | 30.980 | 48/48 | 15.535 GiB |
-| MDPBench | 1 | **0.115** | 5.312 | 25.396 | 48/48 | 15.535 GiB |
-| MDPBench | 4 | **0.214** | 12.607 | 43.319 | 48/48 | 15.535 GiB |
+| OmniDocBench | 1 | **0.177** | 5.248 | 12.151 | 48/48 | 15.607 GiB |
+| OmniDocBench | 4 | **0.274** | 11.530 | 31.258 | 48/48 | 15.607 GiB |
+| MDPBench | 1 | **0.116** | 5.217 | 25.407 | 48/48 | 15.607 GiB |
+| MDPBench | 4 | **0.218** | 12.314 | 43.579 | 48/48 | 15.607 GiB |
 
 每套固定 16 页，覆盖简单文本、复杂表格、公式和高分辨率。每组并发在相同清单上预热一次，再测三轮。计时从提交本地图片到最终 Markdown 返回，包含版面检测、裁图、VLM 识别和组装。模型加载、下载、评分及写盘独立计时。表中为每项指标的三轮中位数，P95 用轮内线性插值，显存按物理设备每 100 ms 采样。 [固定页面清单](manifests/) · [每轮和逐页原始数据](results/)
 
-实测设备为物理 GPU 0，PCI `0000:03:00.0`。主机 AMDGPU 驱动随 Linux `7.0.0-43-generic` 提供，主机 ROCm `7.2.0`，容器内 ROCm `7.2.3`、PyTorch `2.10.0+git8514f05`、vLLM `0.23.0`。推理设定为 TP=1、上下文上限 16,384、显存比例 0.50，前缀和多模态预处理缓存关闭。每个 CPU 产线配置 4 线程，裁图识别的区域请求并发上限为 16。默认关闭文档方向分类、展开、形变矫正、图表和印章识别。 [推理入口](scripts/infer.py) · [vLLM 参数](env/serve.sh)
+实测设备为物理 GPU 0，PCI `0000:03:00.0`。主机 AMDGPU 驱动随 Linux `7.0.0-43-generic` 提供，主机 ROCm `7.2.0`，容器内 ROCm `7.2.3`、PyTorch `2.10.0+git8514f05`、vLLM `0.23.0`。推理设定为 TP=1、上下文上限 16,384、显存比例 0.50，前缀和多模态预处理缓存关闭。每个 CPU 产线配置 4 线程，裁图识别的区域请求并发上限为 16。本轮开启 V4 形变矫正，关闭文档方向分类、文档展开、图表和印章识别。 [推理入口](scripts/infer.py) · [vLLM 参数](env/serve.sh)
 
 ## 从头复现
+
+### 本次实测使用的评测参数
+
+下面的样页、全量精度和测速命令均加载同一份作者评测配置，共 20 项参数。本轮开启 V4 形变矫正，置信度阈值为 `0.9`，旋转、剪切和透视幅度阈值均为 `2`。版面阈值为 `0.3`，形状模式为 `auto`，启用块合并，`markdown_ignore_labels=[]`，温度为 `0`。关闭方向分类、文档展开、公式边缘裁剪、Markdown 美化、公式编号、图片返回和可视化。初始化脚本会为锁定的 PaddleX 提交应用补丁，使 `use_crop_margin=false` 生效。[完整 JSON 参数](manifests/author-config.json) · [PaddleX 补丁](patches/paddlex-use-crop-margin.patch)
 
 ### 1. 准备工作区与 Docker
 
@@ -120,17 +112,17 @@ curl -fsS http://127.0.0.1:18118/health
 for dataset in omni mdp; do
   env/pipeline.sh scripts/manifests.py "$dataset" --selection smoke
   env/pipeline.sh scripts/manifests.py "$dataset" --selection full
-  env/accuracy.sh "$dataset" smoke 2 > "logs/$dataset-smoke-infer.log" 2>&1
-  env/score.sh "$dataset" smoke > "logs/$dataset-smoke-score.log" 2>&1
-  env/pipeline.sh scripts/check_cdm.py "$dataset"
+  env/accuracy.sh "$dataset" author-smoke 2 > "logs/$dataset-author-smoke-infer.log" 2>&1
+  env/score.sh "$dataset" author-smoke > "logs/$dataset-author-smoke-score.log" 2>&1
+  env/pipeline.sh scripts/check_cdm.py "$dataset" --phase author-smoke
 done
 for dataset in omni mdp; do
-  env/accuracy.sh "$dataset" full 12 > "logs/$dataset-full-infer.log" 2>&1
-  { time env/score.sh "$dataset" full; } > "logs/$dataset-full-score.log" 2>&1
+  env/accuracy.sh "$dataset" author-config 12 > "logs/$dataset-author-config-infer.log" 2>&1
+  { time env/score.sh "$dataset" author-config; } > "logs/$dataset-author-config-score.log" 2>&1
 done
 ```
 
-样页校验会读取 GT 和预测的公式渲染 PNG，检查字符框和正 CDM 分值。全量推理保存逐页 Markdown、错误和覆盖清单，续跑时跳过已经生成的文件。OmniDocBench 官方结果在 `artifacts/omni/full/result/markdown_quick_match_run_summary.json`。MDPBench 参考聚合输出在 `artifacts/mdp/full/aggregate.txt`，评分覆盖详情在 `artifacts/mdp/full/score-coverage.json`。 [本次样页 CDM 校验](results/omni-cdm-smoke.json) · [MDPBench 样页 CDM 校验](results/mdp-cdm-smoke.json)
+样页校验会读取 GT 和预测的公式渲染 PNG，检查字符框和正 CDM 分值。全量推理保存逐页 Markdown、错误和覆盖清单，续跑时跳过已经生成的文件。要从头复跑，请先归档已有的 `artifacts/<dataset>/author-config/`。OmniDocBench 评分摘要在 `artifacts/omni/author-config/result/markdown_quick_match_run_summary.json`。MDPBench 参考聚合输出在 `artifacts/mdp/author-config/aggregate.txt`，评分覆盖详情在 `artifacts/mdp/author-config/score-coverage.json`。[OmniDocBench 样页 CDM 校验](results/omni-cdm-smoke.json) · [MDPBench 样页 CDM 校验](results/mdp-cdm-smoke.json)
 
 ### 4. 复跑速度
 
@@ -138,8 +130,8 @@ done
 
 ```bash
 for dataset in omni mdp; do
-  env/speed.sh "$dataset" > "logs/$dataset-speed.log" 2>&1
+  env/speed.sh "$dataset" author-config > "logs/$dataset-author-config-speed.log" 2>&1
 done
 ```
 
-每组的 `summary.json`、`round-*.jsonl`、每轮失败记录和 `gpu-vram.jsonl` 位于 `artifacts/<dataset>/speed-c<concurrency>/`。可用 `Ctrl-C` 停止前台 vLLM 服务，也可在另一个使用同一 Docker socket 的终端运行 `docker stop ppocr-vl18-bench`。
+每组的 `summary.json`、`round-*.jsonl`、每轮失败记录和 `gpu-vram.jsonl` 位于 `artifacts/<dataset>/author-config/speed-c<concurrency>/`。可用 `Ctrl-C` 停止前台 vLLM 服务，也可在另一个使用同一 Docker socket 的终端运行 `docker stop ppocr-vl18-bench`。

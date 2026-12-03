@@ -12,14 +12,15 @@ REFERENCE = ROOT / "src/mdp-reference/MDPBench/tools/calculate_scores.py"
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["smoke", "full"])
+    parser.add_argument("phase", choices=["smoke", "full", "author-smoke", "author-config"])
     args = parser.parse_args()
     config = importlib.util.spec_from_file_location("mdp_reference_scores", REFERENCE)
     reference = importlib.util.module_from_spec(config)
     config.loader.exec_module(reference)
     out = ROOT / "artifacts/mdp" / args.phase
     folder = out / "result/markdown_result"
-    manifest = ROOT / "manifests" / f"mdp-{args.phase}.json"
+    manifest_phase = "smoke" if args.phase.endswith("smoke") else "full"
+    manifest = ROOT / "manifests" / f"mdp-{manifest_phase}.json"
     expected = {Path(row["markdown"]).stem for row in json.loads(manifest.read_text())}
     covered = {}
     for group in ("All", "digit", "photo"):

@@ -3,32 +3,32 @@
     "source": "tools/generate_result_tables.ipynb#cell-2",
     "metrics": {
       "text_block_Edit_dist": {
-        "raw": 0.03490366340149673,
+        "raw": 0.026596136378137306,
         "page_denominator": 1557,
-        "notebook_value": 0.03490366340149673
+        "notebook_value": 0.026596136378137306
       },
       "display_formula_CDM": {
-        "raw": 0.9793587961600836,
+        "raw": 0.9822406862803589,
         "page_denominator": 313,
-        "notebook_value": 97.93587961600836
+        "notebook_value": 98.2240686280359
       },
       "table_TEDS": {
-        "raw": 0.9657846391893017,
+        "raw": 0.9660276619846684,
         "page_denominator": 458,
-        "notebook_value": 96.57846391893017
+        "notebook_value": 96.60276619846684
       },
       "table_TEDS_structure_only": {
-        "raw": 0.982803808607128,
+        "raw": 0.9829832941415402,
         "page_denominator": 458,
-        "notebook_value": 98.2803808607128
+        "notebook_value": 98.29832941415401
       },
       "reading_order_Edit_dist": {
-        "raw": 0.11690968034506284,
+        "raw": 0.11321872711746825,
         "page_denominator": 1638,
-        "notebook_value": 0.11690968034506284
+        "notebook_value": 0.11321872711746825
       }
     },
-    "overall_notebook": 97.00799239826294
+    "overall_notebook": 97.389073729563
   },
   "page_denominators": {
     "text_block": {

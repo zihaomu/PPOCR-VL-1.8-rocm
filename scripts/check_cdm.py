@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", choices=["omni", "mdp"])
+    parser.add_argument("--phase", choices=["smoke", "author-smoke"], default="smoke")
     args = parser.parse_args()
-    out = ROOT / "artifacts" / args.dataset / "smoke"
+    out = ROOT / "artifacts" / args.dataset / args.phase
     folder = out / "result"
     if args.dataset == "omni":
         cdm_dir = folder / "markdown_quick_match_display_formula/CDM"
@@ -35,7 +36,7 @@ def main():
                 "render_files": len(images), "bbox_files": len(jsonl),
                 "verified_png": str(sample.relative_to(ROOT)), "png_dimensions": picture.size,
             }
-    log = (ROOT / "logs" / f"{args.dataset}-smoke-score.log").read_text()
+    log = (ROOT / "logs" / f"{args.dataset}-{args.phase}-score.log").read_text()
     assert all(error not in log for error in ("magick: not found", "xelatex: not found", "pdflatex: not found"))
     (out / "cdm-verification.json").write_text(json.dumps(checks, indent=2) + "\n")
     print(json.dumps(checks))

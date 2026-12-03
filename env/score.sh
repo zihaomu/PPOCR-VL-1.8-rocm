@@ -19,7 +19,9 @@ case "$dataset" in
     ;;
   *) exit 2 ;;
 esac
-if [[ "$phase" == smoke ]]; then gt="$WORKSPACE/manifests/$dataset-smoke-gt.json"; fi
+if [[ "$phase" == smoke || "$phase" == author-smoke ]]; then
+  gt="$WORKSPACE/manifests/$dataset-smoke-gt.json"
+fi
 env/pipeline.sh - "$scorer/configs/end2end.yaml" "$out" "$gt" <<'PY'
 from pathlib import Path
 import sys

@@ -8,10 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("dataset", choices=["omni", "mdp"])
-    p.add_argument("phase", choices=["smoke", "full"])
+    p.add_argument("phase", choices=["smoke", "full", "author-smoke", "author-config"])
     args = p.parse_args()
     out = ROOT / "artifacts" / args.dataset / args.phase
-    manifest = ROOT / "manifests" / f"{args.dataset}-{args.phase}.json"
+    manifest_phase = "smoke" if args.phase.endswith("smoke") else "full"
+    manifest = ROOT / "manifests" / f"{args.dataset}-{manifest_phase}.json"
     pages = json.loads(manifest.read_text())
     expected = {p["markdown"]: p["page"] for p in pages}
     files = list((out / "markdown").glob("*.md"))

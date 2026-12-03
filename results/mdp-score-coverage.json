@@ -1,10 +1,10 @@
 {
   "expected": 2720,
-  "aggregate_scored": 2706,
-  "scored_digital": 676,
+  "aggregate_scored": 2705,
+  "scored_digital": 675,
   "scored_photo": 2030,
   "scored_by_language": {
-    "ar": 160,
+    "ar": 159,
     "de": 160,
     "en": 160,
     "es": 160,
@@ -23,6 +23,7 @@
     "zh-CHT": 156
   },
   "unscored_pages": [
+    "ar_book_2",
     "nl_book_2",
     "pt_textbook_24",
     "pt_textbook_24_indoor_left",
@@ -39,6 +40,9 @@
     "zh-CHT_slide_14_outdoor_underexposure_flashlight-on_right_crease"
   ],
   "unscored_pages_with_text_rows": {
+    "ar_book_2": [
+      "ar_book"
+    ],
     "nl_book_2": [
       "nl_book"
     ],
@@ -48,24 +52,24 @@
   },
   "reference_aggregate_key_counts": {
     "All": 2716,
-    "digit": 679,
+    "digit": 677,
     "photo": 2030
   },
   "reference_non_page_keys": {
     "All": [
-      "id_exampaper_27_indoor_light_top_bend-in_[14, 15, 17, 20]",
+      "id_exampaper_27_indoor_light_top_bend-in_[14, 17]",
+      "id_exampaper_27_indoor_light_top_bend-in_[5, 8]",
+      "id_exampaper_27_indoor_light_top_bend-in_[7, 9, 15]",
       "id_exampaper_27_indoor_light_top_wrinkle_shadow_[14, 15, 17]",
-      "id_note_41_indoor_light_right_bend-out_[25, 26, 27, 32]",
-      "id_note_41_indoor_light_right_bend-out_[28, 30, 31]",
+      "id_exampaper_27_indoor_light_top_wrinkle_shadow_[19, 20]",
+      "id_note_41_indoor_light_right_bend-out_[25, 26]",
+      "id_note_41_indoor_light_right_bend-out_[27, 28, 30, 31]",
       "jp_slide_7_outdoor_light_shadow_top_crease_[1, 2, 3, 4, 5, 6, 7]",
-      "vi_slide_12_[3, 4]",
       "vi_slide_12_[5, 6]",
       "vi_textbook_31_[9, 12]",
-      "vi_textbook_31_bend-in_blur_crease_hold_outdoor_shadow_top_[10, 12]",
       "vi_textbook_31_bend-out_crease_indoor_top_[10, 12]"
     ],
     "digit": [
-      "vi_slide_12_[3, 4]",
       "vi_slide_12_[5, 6]",
       "vi_textbook_31_[9, 12]"
     ],
