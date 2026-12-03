@@ -2,6 +2,9 @@
 
 English · [简体中文](README.zh-CN.md)
 
+> [!IMPORTANT]
+> This project has moved to [AMD-AIM/PaddleOCR-VL-1.8-ROCm](https://github.com/AMD-AIM/PaddleOCR-VL-1.8-ROCm). Continue with the benchmarks, reproduction guide, and issue tracker there.
+
 Measured on a single Radeon AI PRO R9700 on December 2, 2026. PP-DocLayoutV4 runs as an FP32 static graph on the CPU for page layout and reading order. PaddleOCR-VL-1.8-0.9B parses cropped regions on the GPU through vLLM in BF16. The CPU assembles the final Markdown. [VL-1.8 integration guide](https://paddle-model-ecology.bj.bcebos.com/tmp/2026-12-02/7d43bf2a/VL-1.8.md)
 
 ## Accuracy
@@ -49,7 +52,7 @@ The sample, full accuracy, and speed commands below load the same 20 settings fr
 Use an x86-64 Linux host with an AMDGPU driver, the ROCm tools `rocminfo` and `rocm-smi`, Docker Engine with Buildx, Bubblewrap, Python 3.12 with venv support, Git, curl, libGL, and libgomp. Clone the repository onto the disk you want to use for this run and reserve enough room for both images, model weights, scoring dependencies, and datasets.
 
 ```bash
-git clone https://github.com/zihaomu/PPOCR-VL-1.8-rocm.git
+git clone https://github.com/AMD-AIM/PaddleOCR-VL-1.8-ROCm.git
 cd PPOCR-VL-1.8-rocm
 workspace=$(realpath .)
 df -hT "$workspace"

@@ -2,6 +2,9 @@
 
 [English](README.md) · 简体中文
 
+> [!IMPORTANT]
+> 项目已迁移至 [AMD-AIM/PaddleOCR-VL-1.8-ROCm](https://github.com/AMD-AIM/PaddleOCR-VL-1.8-ROCm)。最新结果、复现指南和问题反馈请前往新仓库。
+
 单张 R9700 实测。PP-DocLayoutV4 在 CPU 上以 FP32 静态图完成版面检测和阅读顺序，PaddleOCR-VL-1.8-0.9B 在 GPU 上以 vLLM BF16 识别裁出的区域，CPU 组装最终 Markdown。测试日期为 2026-12-02。 [VL-1.8 接入文档](https://paddle-model-ecology.bj.bcebos.com/tmp/2026-12-02/7d43bf2a/VL-1.8.md)
 
 ## 精度
@@ -49,7 +52,7 @@ OmniDocBench 评分匹配覆盖全部 1,651 页，含 2 页正常返回的空 Ma
 在具备 AMDGPU 驱动、ROCm 工具（`rocminfo`、`rocm-smi`）、Docker Engine 和 Buildx、Bubblewrap、Python 3.12（含 venv）、Git、curl、libGL 和 libgomp 的 x86-64 Linux 主机上运行。把仓库克隆在准备使用的数据盘。预留空间给两套镜像、模型、评分依赖和数据集。
 
 ```bash
-git clone https://github.com/zihaomu/PPOCR-VL-1.8-rocm.git
+git clone https://github.com/AMD-AIM/PaddleOCR-VL-1.8-ROCm.git
 cd PPOCR-VL-1.8-rocm
 workspace=$(realpath .)
 df -hT "$workspace"
